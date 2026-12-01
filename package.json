@@ -42,7 +42,7 @@
     "icon": "https://raw.githubusercontent.com/netcaty/magpie-zcode-keyring-auth/main/icon.svg"
   },
   "dependencies": {
-    "@magpie-community/opencode-zcode-auth": "0.1.68"
+    "@magpie-community/opencode-zcode-auth": "0.1.74"
   },
   "scripts": {
     "test": "node test/run.cjs"
