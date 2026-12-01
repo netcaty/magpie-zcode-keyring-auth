@@ -107,6 +107,16 @@ async function main() {
     console.log('PASS readLocalPlain / buildAuth (synthetic enc:v2:os)');
   }
 
+  {
+    // Packaging regression: keyring.cjs spawns lib/credential-manager.ps1 via
+    // -File; if the .ps1 is missing from the published package, PowerShell
+    // only prints its banner and sign-in fails with "无法解析钥匙串返回结果".
+    const ps1 = path.join(__dirname, '..', 'lib', 'credential-manager.ps1');
+    assert.strictEqual(fs.existsSync(ps1), true, `missing helper script: ${ps1}`);
+    assert.ok(fs.readFileSync(ps1, 'utf8').includes('CredReadW'), 'ps1 helper looks truncated');
+    console.log('PASS credential-manager.ps1 is packaged next to keyring.cjs');
+  }
+
   console.log('keyring-state tests passed');
 }
 
